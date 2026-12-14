@@ -125,8 +125,8 @@ export const LEADERSHIP = {
   role: "Founder & Lead Engineer",
   company: "Morden Labs",
   location: "Lagos, Nigeria & UK",
-  image: "/miracle-fadahunsi.jpg",
-  fullImageUrl: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg",
+  image: "/assets/aistudio/image_9818e303.png",
+  fullImageUrl: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
   headline:
     "Engineering robust web platforms, applied AI systems, and scalable digital infrastructure.",
   bio: [

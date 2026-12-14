@@ -96,15 +96,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "High-performance digital engineering studio building web platforms, mobile apps, enterprise AI systems, and automation.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg" },
-      { property: "og:image:width", content: "944" },
-      { property: "og:image:height", content: "1112" },
+      {
+        property: "og:image",
+        content: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
+      },
+      { property: "og:image:width", content: "842" },
+      { property: "og:image:height", content: "1280" },
       {
         property: "og:image:alt",
         content: "Miracle Fadahunsi - Founder & Lead Engineer at Morden Labs",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg" },
+      {
+        name: "twitter:image",
+        content: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
+      },
       {
         name: "twitter:image:alt",
         content: "Miracle Fadahunsi - Founder & Lead Engineer at Morden Labs",
@@ -174,7 +180,7 @@ function RootShell({ children }: { children: ReactNode }) {
           name: "Miracle Fadahunsi",
           alternateName: ["Fadahunsi Miracle", "Miracle Fadahunsi Morden Labs"],
           jobTitle: "Founder & Lead Engineer",
-          image: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg",
+          image: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
           worksFor: {
             "@id": "https://mordenlabs.com.ng/#organization",
           },
@@ -226,11 +232,11 @@ function RootShell({ children }: { children: ReactNode }) {
         image: {
           "@type": "ImageObject",
           "@id": "https://mordenlabs.com.ng/#founder-photo",
-          url: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg",
-          contentUrl: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg",
+          url: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
+          contentUrl: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
           caption: "Miracle Fadahunsi, Founder of Morden Labs and Creator of Dumpit",
-          width: "944",
-          height: "1112",
+          width: "842",
+          height: "1280",
           representativeOfPage: true,
         },
         worksFor: {

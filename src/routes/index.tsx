@@ -32,15 +32,21 @@ export const Route = createFileRoute("/")({
         content: "Custom AI, Web platforms, Automation & Mobile apps led by Miracle Fadahunsi.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg" },
-      { property: "og:image:width", content: "944" },
-      { property: "og:image:height", content: "1112" },
+      {
+        property: "og:image",
+        content: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
+      },
+      { property: "og:image:width", content: "842" },
+      { property: "og:image:height", content: "1280" },
       {
         property: "og:image:alt",
         content: "Miracle Fadahunsi - Founder & Lead Engineer at Morden Labs",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg" },
+      {
+        name: "twitter:image",
+        content: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
+      },
       {
         name: "twitter:image:alt",
         content: "Miracle Fadahunsi - Founder & Lead Engineer at Morden Labs",
@@ -261,15 +267,15 @@ function FounderSpotlight() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex justify-center"
           >
-            <div className="w-full max-w-[480px]">
-              <figure className="relative overflow-hidden rounded-2xl brutal-border brutal-shadow-lg bg-neutral-950 aspect-[944/1112]">
+            <div className="w-full max-w-[500px]">
+              <figure className="relative overflow-hidden rounded-2xl brutal-border brutal-shadow-lg bg-neutral-950 aspect-square">
                 <img
-                  src="/miracle-fadahunsi.jpg"
+                  src="/assets/aistudio/image_9818e303.png"
                   alt="Miracle Fadahunsi - Founder of Morden Labs and Creator of Dumpit"
                   title="Miracle Fadahunsi | Founder of Morden Labs"
-                  width={944}
-                  height={1112}
-                  className="w-full h-full object-cover object-center"
+                  width={842}
+                  height={1280}
+                  className="w-full h-full object-cover object-[50%_42%]"
                   loading="eager"
                   fetchPriority="high"
                 />

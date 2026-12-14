@@ -30,15 +30,21 @@ export const Route = createFileRoute("/about")({
           "Meet Miracle Fadahunsi, Founder & CEO at Morden Labs. Engineering digital products with taste, velocity, and real stakes.",
       },
       { property: "og:type", content: "profile" },
-      { property: "og:image", content: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg" },
-      { property: "og:image:width", content: "944" },
-      { property: "og:image:height", content: "1112" },
+      {
+        property: "og:image",
+        content: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
+      },
+      { property: "og:image:width", content: "842" },
+      { property: "og:image:height", content: "1280" },
       {
         property: "og:image:alt",
         content: "Miracle Fadahunsi - Founder & CEO at Morden Labs",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://mordenlabs.com.ng/miracle-fadahunsi.jpg" },
+      {
+        name: "twitter:image",
+        content: "https://mordenlabs.com.ng/assets/aistudio/image_9818e303.png",
+      },
       {
         name: "twitter:image:alt",
         content: "Miracle Fadahunsi - Founder & CEO at Morden Labs",
@@ -152,8 +158,8 @@ function AboutPage() {
                   url: LEADERSHIP.fullImageUrl,
                   contentUrl: LEADERSHIP.fullImageUrl,
                   caption: `${LEADERSHIP.name}, Founder of Morden Labs`,
-                  width: "944",
-                  height: "1112",
+                  width: "842",
+                  height: "1280",
                   representativeOfPage: true,
                 },
                 worksFor: {
@@ -213,14 +219,14 @@ function AboutPage() {
 
                   {/* Really Big High-Resolution Founder Photo */}
                   <div className="mb-6 w-full">
-                    <figure className="relative overflow-hidden rounded-2xl brutal-border brutal-shadow-lg bg-neutral-950 aspect-[944/1112] max-w-sm sm:max-w-md mx-auto lg:max-w-none">
+                    <figure className="relative overflow-hidden rounded-2xl brutal-border brutal-shadow-lg bg-neutral-950 aspect-square max-w-sm sm:max-w-md mx-auto lg:max-w-none">
                       <img
-                        src="/miracle-fadahunsi.jpg"
+                        src="/assets/aistudio/image_9818e303.png"
                         alt="Miracle Fadahunsi - Founder of Morden Labs and Creator of Dumpit"
                         title="Miracle Fadahunsi | Founder of Morden Labs"
-                        width={944}
-                        height={1112}
-                        className="w-full h-full object-cover object-center"
+                        width={842}
+                        height={1280}
+                        className="w-full h-full object-cover object-[50%_42%]"
                         loading="eager"
                         fetchPriority="high"
                       />
