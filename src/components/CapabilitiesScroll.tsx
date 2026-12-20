@@ -110,7 +110,11 @@ export const CAPABILITIES: CapabilityItem[] = [
 ];
 
 function CapabilityVisualFrame({ cap }: { cap: CapabilityItem }) {
+  if (cap.id === "ai-solutions-automation") {
+    return <N8nWorkflowBlock />;
+  }
   const bars = [42, 68, 54, 82, 61, 91, 73];
+  const scene = cap.id === "web-dev" ? "browser" : cap.id === "mobile-apps" ? "mobile" : cap.id === "seo-speed" ? "speed" : "cms";
   return (
     <div className="relative isolate h-full min-h-[280px] w-full overflow-hidden bg-[#0d0e0e] px-6 py-7 sm:px-10">
       <div className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:34px_34px]" />
@@ -120,9 +124,10 @@ function CapabilityVisualFrame({ cap }: { cap: CapabilityItem }) {
         <div><p className="font-mono text-[10px] uppercase tracking-[.28em] text-accent-brand">Live system / {cap.number}</p><p className="mt-2 max-w-[16rem] text-xl font-semibold tracking-tight text-white">{cap.title}</p></div>
         <span className="mt-1 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
       </div>
-      <div className="mt-10 flex items-end gap-2 border-b border-white/10 pb-4">
-        {bars.map((height, index) => <div key={index} className="flex-1 bg-gradient-to-t from-accent-brand/70 to-accent-brand/10 transition-all duration-700" style={{ height: `${height}px`, opacity: index === 5 ? 1 : .55 }} />)}
-      </div>
+      {scene === "browser" && <div className="mt-8 overflow-hidden border border-white/15 bg-[#080909] font-mono text-[10px] text-neutral-400"><div className="flex gap-1 border-b border-white/10 px-3 py-2"><i className="h-2 w-2 rounded-full bg-red-400" /><i className="h-2 w-2 rounded-full bg-yellow-400" /><i className="h-2 w-2 rounded-full bg-emerald-400" /><span className="ml-2 text-neutral-600">mordenlabs.app / production</span></div><div className="space-y-2 p-4"><p><span className="text-accent-brand">01</span> export function Product() &#123;</p><p className="pl-4 text-emerald-300">return &lt;FastBuild /&gt;;</p><p>&#125;</p><div className="mt-4 h-1 w-2/3 bg-accent-brand" /></div></div>}
+      {scene === "mobile" && <div className="mt-7 flex items-end justify-center gap-5"><div className="h-44 w-24 rounded-[1.5rem] border-2 border-white/20 bg-[#17191a] p-2 shadow-[0_0_30px_rgba(224,86,31,.16)]"><div className="h-full bg-gradient-to-b from-accent-brand/30 to-transparent p-2"><span className="text-[9px] text-white">iOS</span><div className="mt-8 h-2 w-full bg-white/30" /><div className="mt-2 h-8 w-full border border-white/15" /></div></div><div className="h-36 w-20 rounded-xl border border-accent-brand/60 bg-[#17191a] p-2"><div className="h-full bg-emerald-400/10 p-2"><span className="text-[9px] text-emerald-300">ANDROID</span><div className="mt-7 h-2 w-full bg-emerald-300/40" /><div className="mt-2 h-6 w-full border border-emerald-300/20" /></div></div></div>}
+      {scene === "speed" && <div className="mt-8 space-y-4 border-y border-white/10 py-5 font-mono text-[10px] uppercase tracking-wider"><div className="flex items-center gap-3"><span className="w-16 text-neutral-500">LCP</span><div className="h-2 flex-1 bg-neutral-800"><div className="h-full w-[84%] bg-emerald-400" /></div><b className="text-emerald-300">0.8s</b></div><div className="flex items-center gap-3"><span className="w-16 text-neutral-500">SEO</span><div className="h-2 flex-1 bg-neutral-800"><div className="h-full w-[96%] bg-accent-brand" /></div><b className="text-white">96</b></div><div className="flex items-center gap-3"><span className="w-16 text-neutral-500">SHIFT</span><div className="h-2 flex-1 bg-neutral-800"><div className="h-full w-[8%] bg-emerald-400" /></div><b className="text-emerald-300">0.01</b></div></div>}
+      {scene === "cms" && <div className="mt-8 grid grid-cols-[.8fr_1.2fr] gap-3 border border-white/10 bg-[#090a0a] p-3 font-mono text-[10px]"><div className="space-y-2 border-r border-white/10 pr-3 text-neutral-500"><p className="text-accent-brand">CONTENT MODEL</p><p>Landing page</p><p>Article</p><p>Campaign</p><p>Author</p></div><div className="space-y-3 pl-2 text-neutral-400"><p className="text-white">Landing page / Hero</p><div className="h-2 w-full bg-white/10" /><div className="h-2 w-3/4 bg-white/10" /><div className="mt-5 border-l-2 border-accent-brand p-2 text-accent-brand">Draft saved · Preview</div></div></div>}
       <div className="mt-5 grid grid-cols-3 gap-3 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
         <span><b className="block text-lg font-medium text-white">{cap.deliverables.length}</b>outputs</span><span><b className="block text-lg font-medium text-white">{cap.stack.length}</b>tools</span><span><b className="block text-lg font-medium text-white">99.9%</b>uptime</span>
       </div>
@@ -316,7 +321,7 @@ export function CapabilitiesScroll() {
                   </span>
                 </div>
 
-                <a href={`/services#${activeCapability.id}`} className="inline-flex h-[52px] shrink-0 items-center gap-2 bg-accent-brand px-6 text-xs font-bold uppercase tracking-wider text-white shadow-[0_4px_20px_rgba(224,86,31,0.25)] transition-all duration-300 hover:bg-orange-600 hover:shadow-[0_6px_28px_rgba(224,86,31,0.4)]">
+                <a href={`/contact?service=${activeCapability.id}`} className="inline-flex h-[52px] shrink-0 items-center gap-2 bg-accent-brand px-6 text-xs font-bold uppercase tracking-wider text-white shadow-[0_4px_20px_rgba(224,86,31,0.25)] transition-all duration-300 hover:bg-orange-600 hover:shadow-[0_6px_28px_rgba(224,86,31,0.4)]">
                     <span>Explore Service</span>
                     <ArrowUpRight className="h-4 w-4" />
                 </a>
