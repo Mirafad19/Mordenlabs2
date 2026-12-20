@@ -9,7 +9,7 @@ export function Preloader() {
   useEffect(() => {
     // Smooth progress counter simulation
     const startTime = performance.now();
-    const duration = 900;
+    const duration = 650;
     let frame = 0;
     let exitTimer: ReturnType<typeof setTimeout> | undefined;
     const tick = (now: number) => {
@@ -19,7 +19,7 @@ export function Preloader() {
       else exitTimer = setTimeout(() => setLoading(false), 180);
     };
     frame = requestAnimationFrame(tick);
-    const failsafe = setTimeout(() => setLoading(false), 1800);
+    const failsafe = setTimeout(() => setLoading(false), 1200);
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(failsafe);
