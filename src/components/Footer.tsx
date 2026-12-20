@@ -85,6 +85,8 @@ export function Footer() {
                 { label: "AI & Automation", to: "/services" },
                 { label: "SEO & Speed", to: "/services" },
                 { label: "CMS Integration", to: "/services" },
+                { label: "Cybersecurity", to: "/services" },
+                { label: "Cloud & DevOps", to: "/services" },
               ]}
             />
             <div className="col-span-2 sm:col-span-1">
@@ -241,3 +243,4 @@ function FooterCol({
     </div>
   );
 }
+
