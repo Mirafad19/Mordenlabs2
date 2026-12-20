@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Code2, Smartphone, Bot, Search, Database, Workflow } from "lucide-react";
+import { Code2, Smartphone, Bot, Search, Database, Workflow, ShieldCheck, CloudCog } from "lucide-react";
 import { pssdcLogo, tidyscotLogo, citicareLogo } from "./images-base64";
 
 export const SERVICES: {
@@ -25,6 +25,18 @@ export const SERVICES: {
     title: "AI Solutions & Automation",
     short: "Your tools, talking to each other.",
     body: "We build the AI layer for your business, from custom conversational agents and voice interfaces to background automations that connect your tools, parse documents, and keep data moving.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Cybersecurity & Testing",
+    short: "Find the weak points before someone else does.",
+    body: "Practical security testing for websites, APIs, and business systems: vulnerability assessments, penetration testing, secure code review, and remediation guidance.",
+  },
+  {
+    icon: CloudCog,
+    title: "Cloud Architecture & DevOps",
+    short: "Infrastructure that stays calm under pressure.",
+    body: "We design resilient cloud foundations, deployment pipelines, observability, and environments that make shipping safer, faster, and easier to scale.",
   },
   {
     icon: Search,
@@ -147,3 +159,4 @@ export const LEADERSHIP = {
     email: "support@mordenlabs.com.ng",
   },
 };
+
