@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import type { LucideIcon } from "lucide-react";
 import { Code2, Smartphone, Bot, Search, Database, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { N8nWorkflowBlock } from "./N8nWorkflowBlock";
 
 export interface CapabilityItem {
   id: string;
