@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import type { LucideIcon } from "lucide-react";
-import { Code2, Smartphone, Bot, Search, Database, CheckCircle2, ArrowUpRight } from "lucide-react";
+import { Code2, Smartphone, Bot, Search, Database, ShieldCheck, CloudCog, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { N8nWorkflowBlock } from "./N8nWorkflowBlock";
 
@@ -89,6 +89,28 @@ export const CAPABILITIES: CapabilityItem[] = [
     stack: ["Lighthouse", "Schema.org", "Vite SSG", "Cloudflare Edge"],
     image:
       "https://www.image2url.com/r2/default/images/1786020310457-85681786-ffdc-48d4-b3e7-3656534733ff.png",
+  },
+  {
+    id: "cybersecurity",
+    number: "05",
+    title: "Cybersecurity & Testing",
+    short: "Find the weak points before someone else does.",
+    icon: ShieldCheck,
+    description: "We test websites, APIs, and business systems like an attacker would, then give your team a clear path to fix and retest the findings.",
+    deliverables: ["Website and API penetration testing", "Auth and access-control reviews", "Secure code and dependency review", "Remediation guidance and retesting"],
+    stack: ["OWASP", "Burp Suite", "Threat Modeling", "Cloud Security"],
+    image: "",
+  },
+  {
+    id: "cloud-devops",
+    number: "06",
+    title: "Cloud Architecture & DevOps",
+    short: "Infrastructure that stays calm under pressure.",
+    icon: CloudCog,
+    description: "We design cloud foundations and delivery pipelines that make releases safer, environments observable, and growth easier to operate.",
+    deliverables: ["Cloud architecture and migration planning", "CI/CD pipelines with safe rollbacks", "Infrastructure as code and environment setup", "Monitoring, logging, and reliability practices"],
+    stack: ["AWS", "GCP", "Docker", "Terraform", "GitHub Actions"],
+    image: "",
   },
   {
     id: "cms-integration",
@@ -216,7 +238,7 @@ export function CapabilitiesScroll() {
                   {/* Badge & Number */}
                   <div className="flex items-center gap-3 mb-4">
                     <span className="font-mono text-xs font-bold text-accent-brand bg-accent-brand/10 border border-accent-brand/20 px-2.5 py-1 rounded-md">
-                      {cap.number} / 05
+                      {cap.number} / {CAPABILITIES.length}
                     </span>
                     <span className="text-xs font-mono font-bold text-muted-foreground uppercase tracking-wider">
                       {cap.short}
@@ -291,7 +313,7 @@ export function CapabilitiesScroll() {
                 <div className="flex items-center gap-1.5 font-mono text-xs font-medium text-neutral-400 tracking-wider">
                   <span>DISCIPLINE</span>
                   <span className="text-accent-brand font-bold">{activeCapability.number}</span>
-                  <span>/ 05</span>
+                  <span>/ {CAPABILITIES.length}</span>
                 </div>
               </div>
 
