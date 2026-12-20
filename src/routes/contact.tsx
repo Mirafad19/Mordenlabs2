@@ -194,6 +194,8 @@ function ContactForm() {
           <option>AI Solution</option>
           <option>SEO & Speed</option>
           <option>CMS Integration</option>
+          <option>Cybersecurity & Testing</option>
+          <option>Cloud Architecture & DevOps</option>
         </Select>
         <Field name="project" placeholder="Project or company name" />
       </div>
@@ -239,3 +241,4 @@ function Select(
     </select>
   );
 }
+
