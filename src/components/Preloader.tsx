@@ -8,23 +8,23 @@ export function Preloader() {
 
   useEffect(() => {
     // Smooth progress counter simulation
-    const startTime = Date.now();
-    const duration = 1100; // 1.1s total loading sequence
-
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(Math.round((elapsed / duration) * 100), 100);
+    const startTime = performance.now();
+    const duration = 900;
+    let frame = 0;
+    let exitTimer: ReturnType<typeof setTimeout> | undefined;
+    const tick = (now: number) => {
+      const progress = Math.min(Math.round(((now - startTime) / duration) * 100), 100);
       setPercent(progress);
-
-      if (progress >= 100) {
-        clearInterval(interval);
-        setTimeout(() => {
-          setLoading(false);
-        }, 250);
-      }
-    }, 25);
-
-    return () => clearInterval(interval);
+      if (progress < 100) frame = requestAnimationFrame(tick);
+      else exitTimer = setTimeout(() => setLoading(false), 180);
+    };
+    frame = requestAnimationFrame(tick);
+    const failsafe = setTimeout(() => setLoading(false), 1800);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(failsafe);
+      if (exitTimer) clearTimeout(exitTimer);
+    };
   }, []);
 
   return (
@@ -128,3 +128,4 @@ export function Preloader() {
     </AnimatePresence>
   );
 }
+
