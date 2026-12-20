@@ -209,12 +209,13 @@ function Hero() {
 
 function Highlights() {
   return (
-    <section className="border-b-2 border-ink bg-white py-16 lg:py-24 text-neutral-900 relative overflow-hidden">
+    <section className="relative overflow-hidden border-b border-white/10 bg-[#101111] py-16 text-white lg:py-24">
+      <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] [background-size:42px_42px]" />
       <div className="mx-auto max-w-7xl px-5 lg:px-8 relative z-10">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-6">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-accent-brand" />
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-700">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-300">
               Studio Benchmarks & Standards
             </span>
           </div>
@@ -230,9 +231,9 @@ function Highlights() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="p-5 rounded-xl bg-neutral-50 border border-neutral-200 shadow-sm"
+              className="border-l border-accent-brand/60 px-5 py-4 transition-colors hover:bg-white/[0.03]"
             >
-              <div className="font-display text-4xl font-extrabold md:text-5xl text-neutral-950">
+              <div className="font-display text-4xl font-extrabold tracking-tight text-white md:text-5xl">
                 <AnimatedNumber value={s.value} />
               </div>
               <div className="mt-2 text-xs font-mono font-bold uppercase tracking-wider text-accent-brand">
@@ -435,3 +436,4 @@ function CTA() {
     </section>
   );
 }
+
