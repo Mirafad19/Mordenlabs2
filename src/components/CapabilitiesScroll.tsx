@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "motion/react";
 import type { LucideIcon } from "lucide-react";
 import { Code2, Smartphone, Bot, Search, Database, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { N8nWorkflowBlock } from "./N8nWorkflowBlock";
 
 export interface CapabilityItem {
   id: string;
@@ -111,21 +110,22 @@ export const CAPABILITIES: CapabilityItem[] = [
 ];
 
 function CapabilityVisualFrame({ cap }: { cap: CapabilityItem }) {
-  if (cap.id === "ai-solutions-automation") {
-    return (
-      <div className="w-[92%] sm:w-[88%] mx-auto h-full flex flex-col justify-center">
-        <N8nWorkflowBlock />
-      </div>
-    );
-  }
-
+  const bars = [42, 68, 54, 82, 61, 91, 73];
   return (
-    <div className="w-full h-full flex items-center justify-center p-2">
-      <img
-        src={cap.image}
-        alt={cap.title}
-        className="w-[90%] sm:w-[85%] max-w-[520px] h-auto max-h-[380px] object-contain rounded-2xl border border-white/10 shadow-2xl transition-all duration-300"
-      />
+    <div className="relative isolate h-full min-h-[280px] w-full overflow-hidden bg-[#0d0e0e] px-6 py-7 sm:px-10">
+      <div className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:34px_34px]" />
+      <div className="absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full border border-accent-brand/30 shadow-[0_0_90px_rgba(224,86,31,.15)]" />
+      <div className="absolute -right-8 top-8 -z-10 h-40 w-40 rounded-full border border-white/10" />
+      <div className="flex items-start justify-between border-b border-white/10 pb-5">
+        <div><p className="font-mono text-[10px] uppercase tracking-[.28em] text-accent-brand">Live system / {cap.number}</p><p className="mt-2 max-w-[16rem] text-xl font-semibold tracking-tight text-white">{cap.title}</p></div>
+        <span className="mt-1 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
+      </div>
+      <div className="mt-10 flex items-end gap-2 border-b border-white/10 pb-4">
+        {bars.map((height, index) => <div key={index} className="flex-1 bg-gradient-to-t from-accent-brand/70 to-accent-brand/10 transition-all duration-700" style={{ height: `${height}px`, opacity: index === 5 ? 1 : .55 }} />)}
+      </div>
+      <div className="mt-5 grid grid-cols-3 gap-3 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+        <span><b className="block text-lg font-medium text-white">{cap.deliverables.length}</b>outputs</span><span><b className="block text-lg font-medium text-white">{cap.stack.length}</b>tools</span><span><b className="block text-lg font-medium text-white">99.9%</b>uptime</span>
+      </div>
     </div>
   );
 }
@@ -199,6 +199,7 @@ export function CapabilitiesScroll() {
               return (
                 <div
                   key={cap.id}
+                  id={cap.id}
                   ref={(el) => {
                     sectionRefs.current[idx] = el;
                   }}
@@ -240,7 +241,7 @@ export function CapabilitiesScroll() {
                       {cap.deliverables.map((item) => (
                         <div
                           key={item}
-                          className="flex items-start gap-2 bg-neutral-900/90 p-2.5 rounded-lg border border-neutral-800 text-xs text-neutral-200 font-medium"
+                          className="flex items-start gap-2 border-l border-accent-brand/60 py-2 pl-3 text-xs text-neutral-200 font-medium"
                         >
                           <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
                           <span className="leading-snug">{item}</span>
@@ -254,7 +255,7 @@ export function CapabilitiesScroll() {
                     {cap.stack.map((t) => (
                       <span
                         key={t}
-                        className="text-[11px] font-mono font-bold bg-neutral-900 border border-neutral-800 text-neutral-300 px-2.5 py-0.5 rounded-md"
+                        className="text-[11px] font-mono font-bold text-neutral-400 border-b border-white/15 px-0.5 py-1"
                       >
                         {t}
                       </span>
@@ -262,18 +263,7 @@ export function CapabilitiesScroll() {
                   </div>
 
                   {/* Mobile Inline Visual (shown only on mobile/tablet) */}
-                  <div className="mt-6 block lg:hidden brutal-border border-ink rounded-2xl overflow-hidden bg-neutral-900 p-2">
-                    {cap.id === "ai-solutions-automation" ? (
-                      <N8nWorkflowBlock />
-                    ) : (
-                      <img
-                        src={cap.image}
-                        alt={cap.title}
-                        className="w-full h-auto rounded-xl object-contain max-h-[300px]"
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
+                  <div className="mt-6 block lg:hidden"><CapabilityVisualFrame cap={cap} /></div>
                 </div>
               );
             })}
@@ -282,12 +272,12 @@ export function CapabilitiesScroll() {
           {/* RIGHT COLUMN: Sticky Pinned Visual Container (Desktop only) */}
           <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-[144px]">
             <div
-              className="bg-gradient-to-b from-[#121212] via-[#161616] to-[#1A1A1A] rounded-[32px] p-8 shadow-[0_30px_80px_rgba(0,0,0,0.35)] relative overflow-hidden flex flex-col justify-between max-h-[calc(100vh-170px)] min-h-[480px]"
+              className="relative flex min-h-[480px] max-h-[calc(100vh-170px)] flex-col justify-between overflow-hidden border-y border-white/10 bg-[#111212] p-8 shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
               style={{ border: "1px solid rgba(255, 255, 255, 0.08)" }}
             >
               {/* Sticky Card Top Header */}
               <div className="flex items-center justify-between gap-4 mb-4 z-10 shrink-0">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] text-white font-mono text-xs font-semibold uppercase tracking-widest border border-white/10">
+                <div className="inline-flex items-center gap-2 border-b border-white/15 pb-2 text-white font-mono text-xs font-semibold uppercase tracking-widest">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
                   <span>{activeCapability.title}</span>
                 </div>
@@ -300,7 +290,7 @@ export function CapabilitiesScroll() {
               </div>
 
               {/* Visual Container */}
-              <div className="relative w-full flex-1 flex items-center justify-center my-2 overflow-hidden rounded-2xl bg-transparent">
+              <div className="relative my-2 flex w-full flex-1 items-center justify-center overflow-hidden bg-transparent">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeCapability.id}
@@ -326,12 +316,10 @@ export function CapabilitiesScroll() {
                   </span>
                 </div>
 
-                <Link to="/services">
-                  <button className="h-[52px] px-6 rounded-xl bg-accent-brand text-white font-bold text-xs uppercase tracking-wider hover:bg-orange-600 shadow-[0_4px_20px_rgba(224,86,31,0.25)] hover:shadow-[0_6px_28px_rgba(224,86,31,0.4)] transition-all duration-300 inline-flex items-center gap-2 cursor-pointer shrink-0">
+                <a href={`/services#${activeCapability.id}`} className="inline-flex h-[52px] shrink-0 items-center gap-2 bg-accent-brand px-6 text-xs font-bold uppercase tracking-wider text-white shadow-[0_4px_20px_rgba(224,86,31,0.25)] transition-all duration-300 hover:bg-orange-600 hover:shadow-[0_6px_28px_rgba(224,86,31,0.4)]">
                     <span>Explore Service</span>
                     <ArrowUpRight className="h-4 w-4" />
-                  </button>
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -340,3 +328,4 @@ export function CapabilitiesScroll() {
     </section>
   );
 }
+
