@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { mordenLogo } from "../lib/images-base64";
 
@@ -15,8 +15,21 @@ const NAV = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let previous = window.scrollY;
+    const onScroll = () => {
+      const current = window.scrollY;
+      if (current < 24) setHidden(false);
+      else if (current > previous + 4) { setHidden(true); setOpen(false); }
+      else if (current < previous - 4) setHidden(false);
+      previous = current;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-background/90 backdrop-blur">
+    <header className={`sticky top-0 z-40 border-b-2 border-ink bg-background/90 backdrop-blur transition-transform duration-300 ease-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
         <Link to="/" className="flex items-center gap-3">
           <img
@@ -79,3 +92,4 @@ export function Header() {
     </header>
   );
 }
+
