@@ -4,6 +4,8 @@ import type { LucideIcon } from "lucide-react";
 import { Code2, Smartphone, Bot, Search, Database, ShieldCheck, CloudCog, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { N8nWorkflowBlock } from "./N8nWorkflowBlock";
+import { WebVisual, MobileVisual, AIVisual, SEOVisual, SecurityVisual, CloudVisual, CMSVisual } from "./ServiceVisuals";
+import { FaApple, FaAndroid } from "react-icons/fa";
 
 export interface CapabilityItem {
   id: string;
@@ -114,7 +116,7 @@ export const CAPABILITIES: CapabilityItem[] = [
   },
   {
     id: "cms-integration",
-    number: "05",
+    number: "07",
     title: "CMS Integration",
     short: "Content systems your team can use.",
     icon: Database,
@@ -140,6 +142,16 @@ function CapabilityVisualFrame({ cap }: { cap: CapabilityItem }) {
     const timer = setInterval(() => setShowAfter((value) => !value), 2600);
     return () => clearInterval(timer);
   }, [cap.id]);
+  const suppliedVisuals = {
+    "web-dev": <WebVisual />,
+    "mobile-apps": <MobileVisual iosIcon={<FaApple />} androidIcon={<FaAndroid />} />,
+    "ai-solutions-automation": <AIVisual />,
+    "seo-speed": <SEOVisual />,
+    cybersecurity: <SecurityVisual />,
+    "cloud-devops": <CloudVisual />,
+    "cms-integration": <CMSVisual />,
+  } as const;
+  return suppliedVisuals[cap.id as keyof typeof suppliedVisuals];
   if (cap.id === "ai-solutions-automation" && aiView === "workflow") {
     return <div className="relative w-full"><N8nWorkflowBlock /><button onClick={() => setAiView("orb")} className="absolute right-3 top-3 z-20 font-mono text-[10px] uppercase tracking-wider text-neutral-400 hover:text-white">← orb</button></div>;
   }
@@ -149,7 +161,7 @@ function CapabilityVisualFrame({ cap }: { cap: CapabilityItem }) {
   const bars = [42, 68, 54, 82, 61, 91, 73];
   const scene = cap.id === "web-dev" ? "browser" : cap.id === "mobile-apps" ? "mobile" : cap.id === "seo-speed" ? "speed" : "cms";
   return (
-    <div className="relative isolate h-full min-h-[280px] w-full overflow-hidden bg-[#0d0e0e] px-6 py-7 sm:px-10">
+    <div className="relative isolate h-full min-h-[280px] w-full bg-transparent px-6 py-7 sm:px-10">
       <div className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:34px_34px]" />
       <div className="absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full border border-accent-brand/30 shadow-[0_0_90px_rgba(224,86,31,.15)]" />
       <div className="absolute -right-8 top-8 -z-10 h-40 w-40 rounded-full border border-white/10" />
@@ -310,7 +322,7 @@ export function CapabilitiesScroll() {
           {/* RIGHT COLUMN: Sticky Pinned Visual Container (Desktop only) */}
           <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-[144px]">
             <div
-              className="relative flex min-h-[480px] max-h-[calc(100vh-170px)] flex-col justify-between overflow-hidden bg-transparent p-8"
+              className="relative flex min-h-[480px] max-h-[calc(100vh-170px)] flex-col justify-between bg-transparent p-8"
             >
               {/* Sticky Card Top Header */}
               <div className="flex items-center justify-between gap-4 mb-4 z-10 shrink-0">
@@ -327,7 +339,7 @@ export function CapabilitiesScroll() {
               </div>
 
               {/* Visual Container */}
-              <div className="relative my-2 flex w-full flex-1 items-center justify-center overflow-hidden bg-transparent">
+              <div className="relative my-2 flex w-full flex-1 items-center justify-center bg-transparent">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeCapability.id}
