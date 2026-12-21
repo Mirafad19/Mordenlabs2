@@ -5,6 +5,19 @@ type Props = { titleComponent?: ReactNode; src?: string; alt?: string; children?
 const metal = "linear-gradient(180deg,#8d8f94,#55575c)";
 const rows = [14, 14, 13, 12, 8];
 
+function Screen({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [k, setK] = useState(0.6);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const ro = new ResizeObserver(([entry]) => setK(entry.contentRect.width / 1280));
+    ro.observe(node);
+    return () => ro.disconnect();
+  }, []);
+  return <div ref={ref} className="relative h-full w-full overflow-hidden"><div className="absolute left-0 top-0 h-[800px] w-[1280px] origin-top-left" style={{ transform: `scale(${k})` }}>{children}</div></div>;
+}
+
 export function LaptopScroll({ titleComponent, src, alt = "", children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -25,7 +38,7 @@ export function LaptopScroll({ titleComponent, src, alt = "", children }: Props)
   }, []);
 
   return (
-    <section ref={ref} className={reduce ? "relative py-20" : "relative h-[260vh]"}>
+    <section ref={ref} className={(reduce ? "relative py-20" : "relative h-[260vh]") + " hidden md:block"}>
       <div className={(reduce ? "" : "sticky top-0 h-screen ") + "flex flex-col items-center justify-center px-4"}>
         <motion.div style={{ y: reduce ? 0 : titleY }} className="mb-8 text-center">{titleComponent}</motion.div>
         <div style={{ width: "min(880px, 90vw, 95vh)", perspective: 1800 }}>
@@ -33,11 +46,11 @@ export function LaptopScroll({ titleComponent, src, alt = "", children }: Props)
             <motion.div className="absolute inset-0" style={{ transformStyle: "preserve-3d", transformOrigin: "50% 100%", rotateX: reduce ? 0 : lid }}>
               <div className="absolute inset-0 rounded-t-[18px] bg-black p-[1.6%]" style={{ backfaceVisibility: "hidden", boxShadow: "0 0 0 2px #77797e" }}>
                 <div className="relative h-full w-full overflow-hidden rounded-[8px] bg-zinc-950">
-                  {children ?? (src && <img src={src} alt={alt} className="h-full w-full object-cover object-top" />)}
+                  {children ? <Screen>{children}</Screen> : src && <img src={src} alt={alt} className="h-full w-full object-cover" />}
                 </div>
                 <div className="absolute left-1/2 top-0 h-[3%] w-[12%] -translate-x-1/2 rounded-b-lg bg-black" />
               </div>
-              <div className="absolute inset-0 rounded-t-[18px]" style={{ background: metal, transform: "rotateY(180deg) translateZ(1px)", backfaceVisibility: "hidden" }} />
+              <div className="pointer-events-none absolute inset-0 rounded-t-[18px]" style={{ background: metal, transform: "rotateY(180deg) translateZ(1px)", backfaceVisibility: "hidden" }} />
             </motion.div>
             <div className="absolute left-0 top-full flex h-full w-full flex-col items-center rounded-b-[22px] pt-[3%]" style={{ background: metal, transformOrigin: "50% 0", transform: "rotateX(90deg)" }}>
               <div className="flex h-[52%] w-[86%] flex-col gap-[3%] rounded-lg bg-black/25 p-[1%]">
