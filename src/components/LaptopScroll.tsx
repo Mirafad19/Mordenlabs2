@@ -11,11 +11,11 @@ function Screen({ children }: { children: ReactNode }) {
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    const ro = new ResizeObserver(([entry]) => setK(entry.contentRect.width / 1280));
+    const ro = new ResizeObserver(([entry]) => setK(entry.contentRect.width / 1000));
     ro.observe(node);
     return () => ro.disconnect();
   }, []);
-  return <div ref={ref} className="relative h-full w-full overflow-hidden"><div className="absolute left-0 top-0 h-[800px] w-[1280px] origin-top-left" style={{ transform: `scale(${k})` }}>{children}</div></div>;
+  return <div ref={ref} className="relative h-full w-full overflow-hidden"><div className="absolute left-0 top-0 h-[625px] w-[1000px] origin-top-left" style={{ transform: `scale(${k})` }}>{children}</div></div>;
 }
 
 export function LaptopScroll({ titleComponent, src, alt = "", children }: Props) {
@@ -41,7 +41,7 @@ export function LaptopScroll({ titleComponent, src, alt = "", children }: Props)
     <section ref={ref} className={(reduce ? "relative py-20" : "relative h-[260vh]") + " hidden md:block"}>
       <div className={(reduce ? "" : "sticky top-0 h-screen ") + "flex flex-col items-center justify-center px-4"}>
         <motion.div style={{ y: reduce ? 0 : titleY }} className="mb-8 text-center">{titleComponent}</motion.div>
-        <div style={{ width: "min(880px, 90vw, 95vh)", perspective: 1800 }}>
+        <div style={{ width: "min(1100px, 92vw, 125vh)", perspective: 1800 }}>
           <motion.div className="relative aspect-[16/10]" style={{ transformStyle: "preserve-3d", rotateX: reduce ? -10 : tilt, scale: reduce ? 1 : scale }}>
             <motion.div className="absolute inset-0" style={{ transformStyle: "preserve-3d", transformOrigin: "50% 100%", rotateX: reduce ? 0 : lid }}>
               <div className="absolute inset-0 rounded-t-[18px] bg-black p-[1.6%]" style={{ backfaceVisibility: "hidden", boxShadow: "0 0 0 2px #77797e" }}>
