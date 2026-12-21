@@ -133,8 +133,18 @@ export const CAPABILITIES: CapabilityItem[] = [
 ];
 
 function CapabilityVisualFrame({ cap }: { cap: CapabilityItem }) {
+  const [aiView, setAiView] = useState<"orb" | "workflow">("orb");
+  const [showAfter, setShowAfter] = useState(false);
+  useEffect(() => {
+    if (cap.id !== "web-dev") return;
+    const timer = setInterval(() => setShowAfter((value) => !value), 2600);
+    return () => clearInterval(timer);
+  }, [cap.id]);
+  if (cap.id === "ai-solutions-automation" && aiView === "workflow") {
+    return <div className="relative w-full"><N8nWorkflowBlock /><button onClick={() => setAiView("orb")} className="absolute right-3 top-3 z-20 font-mono text-[10px] uppercase tracking-wider text-neutral-400 hover:text-white">← orb</button></div>;
+  }
   if (cap.id === "ai-solutions-automation") {
-    return <N8nWorkflowBlock />;
+    return <div className="relative flex min-h-[330px] w-full flex-col items-center justify-center"><div className="relative h-56 w-56 rounded-full bg-[radial-gradient(circle_at_35%_30%,#f0d8ff_0,#9b5de5_22%,#35106f_55%,#05000d_74%)] shadow-[0_0_90px_rgba(154,88,235,.5)] animate-[pulse_4s_ease-in-out_infinite]"><div className="absolute inset-[-16px] rounded-full border border-violet-300/30" /><div className="absolute inset-[-34px] rounded-full border border-violet-400/10 rotate-45" /></div><button onClick={() => setAiView("workflow")} className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.2em] text-violet-200 transition-colors hover:text-white">next view <span>→</span></button></div>;
   }
   const bars = [42, 68, 54, 82, 61, 91, 73];
   const scene = cap.id === "web-dev" ? "browser" : cap.id === "mobile-apps" ? "mobile" : cap.id === "seo-speed" ? "speed" : "cms";
@@ -147,8 +157,8 @@ function CapabilityVisualFrame({ cap }: { cap: CapabilityItem }) {
         <div><p className="font-mono text-[10px] uppercase tracking-[.28em] text-accent-brand">Live system / {cap.number}</p><p className="mt-2 max-w-[16rem] text-xl font-semibold tracking-tight text-white">{cap.title}</p></div>
         <span className="mt-1 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
       </div>
-      {scene === "browser" && <div className="mt-8 overflow-hidden border border-white/15 bg-[#080909] font-mono text-[10px] text-neutral-400"><div className="flex gap-1 border-b border-white/10 px-3 py-2"><i className="h-2 w-2 rounded-full bg-red-400" /><i className="h-2 w-2 rounded-full bg-yellow-400" /><i className="h-2 w-2 rounded-full bg-emerald-400" /><span className="ml-2 text-neutral-600">mordenlabs.app / production</span></div><div className="space-y-2 p-4"><p><span className="text-accent-brand">01</span> export function Product() &#123;</p><p className="pl-4 text-emerald-300">return &lt;FastBuild /&gt;;</p><p>&#125;</p><div className="mt-4 h-1 w-2/3 bg-accent-brand" /></div></div>}
-      {scene === "mobile" && <div className="mt-7 flex items-end justify-center gap-5"><div className="h-44 w-24 rounded-[1.5rem] border-2 border-white/20 bg-[#17191a] p-2 shadow-[0_0_30px_rgba(224,86,31,.16)]"><div className="h-full bg-gradient-to-b from-accent-brand/30 to-transparent p-2"><span className="text-[9px] text-white">iOS</span><div className="mt-8 h-2 w-full bg-white/30" /><div className="mt-2 h-8 w-full border border-white/15" /></div></div><div className="h-36 w-20 rounded-xl border border-accent-brand/60 bg-[#17191a] p-2"><div className="h-full bg-emerald-400/10 p-2"><span className="text-[9px] text-emerald-300">ANDROID</span><div className="mt-7 h-2 w-full bg-emerald-300/40" /><div className="mt-2 h-6 w-full border border-emerald-300/20" /></div></div></div>}
+      {scene === "browser" && <div className="mt-8 bg-[#080909] font-mono text-[10px] text-neutral-400"><div className="flex items-center justify-between pb-3 text-neutral-600"><span>components/cta.tsx</span><span className="text-accent-brand">{showAfter ? "AFTER" : "BEFORE"}</span></div><div className="space-y-1 py-3 text-[11px] leading-6"><p><span className="mr-4 text-neutral-700">01</span><span className="text-violet-300">{showAfter ? "import { motion } from 'framer-motion';" : "export function CTA({ label }) {"}</span></p><p><span className="mr-4 text-neutral-700">02</span><span className={showAfter ? "text-emerald-300" : "text-red-300"}>{showAfter ? "return <motion.a whileHover={{ scale: 1.03 }}>" : "return <button className='bg-neutral-200'>"}</span></p><p><span className="mr-4 text-neutral-700">03</span><span className="text-white">{showAfter ? "  {label}" : "  {label}"}</span></p><p><span className="mr-4 text-neutral-700">04</span><span className="text-neutral-500">&#125;</span></p></div><div className="mt-3 h-px w-full bg-gradient-to-r from-accent-brand via-emerald-400 to-transparent" /><p className="mt-3 text-[9px] uppercase tracking-[.2em] text-neutral-600">inline diff · auto preview</p></div>}
+      {scene === "mobile" && <div className="mt-7 flex items-end justify-center gap-12"><div className="flex flex-col items-center gap-3 text-white"><svg viewBox="0 0 24 24" className="h-28 w-28 fill-current" aria-label="Apple"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.1.8 1.21-.25 2.37-.94 3.66-.84 1.55.13 2.72.74 3.5 1.8-3.2 1.92-2.44 6.14.5 7.32-.59 1.55-1.36 3.09-2.77 3.9ZM12.03 7.25C11.88 4.95 13.74 3.06 15.87 2.9c.3 2.65-2.4 4.64-3.84 4.35Z" /></svg><span className="font-mono text-[10px] uppercase tracking-[.24em] text-neutral-500">iOS</span></div><div className="flex flex-col items-center gap-3 text-emerald-400"><svg viewBox="0 0 24 24" className="h-28 w-28 fill-current" aria-label="Android"><path d="M7.2 8.4 5.6 5.7a.5.5 0 0 1 .86-.5l1.66 2.86a7.4 7.4 0 0 1 7.76 0l1.66-2.86a.5.5 0 1 1 .86.5L16.8 8.4c1.3 1.05 2.1 2.64 2.1 4.43v.67H5.1v-.67c0-1.79.8-3.38 2.1-4.43ZM8.2 10.8a.65.65 0 1 0 0-1.3.65.65 0 0 0 0 1.3Zm7.6 0a.65.65 0 1 0 0-1.3.65.65 0 0 0 0 1.3ZM5.1 14.5h13.8v4.7a1.2 1.2 0 0 1-1.2 1.2h-.8v1.6a.6.6 0 0 1-1.2 0v-1.6h-7.4v1.6a.6.6 0 0 1-1.2 0v-1.6h-.8a1.2 1.2 0 0 1-1.2-1.2v-4.7Z" /></svg><span className="font-mono text-[10px] uppercase tracking-[.24em] text-emerald-400/70">Android</span></div></div>}
       {scene === "speed" && <div className="mt-8 space-y-4 border-y border-white/10 py-5 font-mono text-[10px] uppercase tracking-wider"><div className="flex items-center gap-3"><span className="w-16 text-neutral-500">LCP</span><div className="h-2 flex-1 bg-neutral-800"><div className="h-full w-[84%] bg-emerald-400" /></div><b className="text-emerald-300">0.8s</b></div><div className="flex items-center gap-3"><span className="w-16 text-neutral-500">SEO</span><div className="h-2 flex-1 bg-neutral-800"><div className="h-full w-[96%] bg-accent-brand" /></div><b className="text-white">96</b></div><div className="flex items-center gap-3"><span className="w-16 text-neutral-500">SHIFT</span><div className="h-2 flex-1 bg-neutral-800"><div className="h-full w-[8%] bg-emerald-400" /></div><b className="text-emerald-300">0.01</b></div></div>}
       {scene === "cms" && <div className="mt-8 grid grid-cols-[.8fr_1.2fr] gap-3 border border-white/10 bg-[#090a0a] p-3 font-mono text-[10px]"><div className="space-y-2 border-r border-white/10 pr-3 text-neutral-500"><p className="text-accent-brand">CONTENT MODEL</p><p>Landing page</p><p>Article</p><p>Campaign</p><p>Author</p></div><div className="space-y-3 pl-2 text-neutral-400"><p className="text-white">Landing page / Hero</p><div className="h-2 w-full bg-white/10" /><div className="h-2 w-3/4 bg-white/10" /><div className="mt-5 border-l-2 border-accent-brand p-2 text-accent-brand">Draft saved · Preview</div></div></div>}
       <div className="mt-5 grid grid-cols-3 gap-3 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
@@ -300,8 +310,7 @@ export function CapabilitiesScroll() {
           {/* RIGHT COLUMN: Sticky Pinned Visual Container (Desktop only) */}
           <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-[144px]">
             <div
-              className="relative flex min-h-[480px] max-h-[calc(100vh-170px)] flex-col justify-between overflow-hidden border-y border-white/10 bg-[#111212] p-8 shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
-              style={{ border: "1px solid rgba(255, 255, 255, 0.08)" }}
+              className="relative flex min-h-[480px] max-h-[calc(100vh-170px)] flex-col justify-between overflow-hidden bg-transparent p-8"
             >
               {/* Sticky Card Top Header */}
               <div className="flex items-center justify-between gap-4 mb-4 z-10 shrink-0">
@@ -345,7 +354,7 @@ export function CapabilitiesScroll() {
                 </div>
 
                 <a href={`/contact?service=${activeCapability.id}`} className="inline-flex h-[52px] shrink-0 items-center gap-2 bg-accent-brand px-6 text-xs font-bold uppercase tracking-wider text-white shadow-[0_4px_20px_rgba(224,86,31,0.25)] transition-all duration-300 hover:bg-orange-600 hover:shadow-[0_6px_28px_rgba(224,86,31,0.4)]">
-                    <span>Explore Service</span>
+                    <span>Start a service request</span>
                     <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
