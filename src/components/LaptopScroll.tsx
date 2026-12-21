@@ -59,7 +59,7 @@ export function LaptopScroll({ titleComponent, src, alt = "", children }: Props)
               <div className="mt-[3%] h-[30%] w-[38%] rounded-xl bg-white/10" />
             </div>
           </motion.div>
-          <div style={{ height: "clamp(60px, 14vw, 150px)" }} />
+          <div style={{ height: "clamp(180px, 24vw, 300px)" }} />
         </div>
       </div>
     </section>
