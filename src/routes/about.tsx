@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { STATS, LEADERSHIP } from "@/lib/site-data";
 import { motion } from "motion/react";
+import { LaptopScroll } from "@/components/LaptopScroll";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -198,13 +199,29 @@ function AboutPage() {
               </p>
             </motion.div>
 
+            <LaptopScroll
+              titleComponent={<h3 className="font-display text-2xl font-bold text-white">Morden Labs / Leadership System</h3>}
+              src="/assets/aistudio/image_9818e303.png"
+              alt="Miracle Fadahunsi, founder and lead engineer at Morden Labs"
+            >
+              <div className="flex h-full w-full flex-col justify-between bg-[#0b0b0d] p-8 text-white">
+                <div className="font-mono text-xs uppercase tracking-[0.25em] text-accent-brand">Leadership & Engineering</div>
+                <div>
+                  <div className="text-4xl font-black tracking-tight">Every system built with conviction.</div>
+                  <div className="mt-3 text-2xl font-bold text-accent-brand">Led by Miracle Fadahunsi.</div>
+                  <p className="mt-5 max-w-xl text-sm leading-relaxed text-neutral-300">Direct hands-on engineering, architecture, and technical taste across every client and internal project.</p>
+                </div>
+                <div className="flex items-center gap-4 border-t border-white/10 pt-4 font-mono text-[10px] uppercase tracking-wider text-neutral-400"><span className="text-emerald-400">● online</span><span>systems / web / ai / cloud</span></div>
+              </div>
+            </LaptopScroll>
+
             {/* Leadership Card */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="brutal-border brutal-shadow-lg bg-card overflow-hidden grid lg:grid-cols-12"
+              className="hidden"
             >
               {/* Profile Identity Card with Prominent Big Founder Photo */}
               <div className="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-ink p-6 sm:p-8 lg:p-10 bg-muted/30 flex flex-col justify-between">
@@ -416,3 +433,4 @@ function AboutPage() {
     </div>
   );
 }
+
