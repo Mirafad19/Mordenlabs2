@@ -264,7 +264,7 @@ function FounderSpotlight() {
           titleComponent={<span className="font-mono text-xs uppercase tracking-[.25em] text-accent-brand">Leadership & Engineering</span>}
         >
           <div className="grid h-full w-full grid-cols-2 bg-[#0c0d10] text-white">
-            <img src="/assets/aistudio/image_9818e303.png" alt="Miracle Fadahunsi, founder and lead engineer at Morden Labs" className="h-full w-full scale-[1.3] object-cover object-[50%_32%]" />
+            <div className="h-full w-full overflow-hidden"><img src="/assets/aistudio/image_9818e303.png" alt="Miracle Fadahunsi, founder and lead engineer at Morden Labs" className="h-full w-full scale-[1.3] object-cover object-[50%_32%]" /></div>
             <div className="flex h-full flex-col justify-center p-14"><div className="text-[52px] font-black leading-[1.02]">Every system built with conviction.</div><div className="mt-3 text-[42px] font-black text-accent-brand">Led by Miracle Fadahunsi.</div><div className="mt-7 text-[22px] text-neutral-300">Founder & Lead Engineer, Morden Labs</div><div className="mt-10 flex gap-5"><Link to="/about" className="whitespace-nowrap bg-accent-brand px-6 py-4 text-[20px] font-bold">Meet the Founder <ArrowUpRight className="ml-2 inline h-5 w-5" /></Link><a href="https://www.linkedin.com/in/miracle-fadahunsi-897149295/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap border border-white/20 px-6 py-4 text-[20px] font-bold">Connect on LinkedIn</a></div></div>
           </div>
         </LaptopScroll>
@@ -275,7 +275,7 @@ function FounderSpotlight() {
             <div className="border border-ink bg-card/80 p-5"><div className="font-mono text-xs font-bold uppercase text-emerald-400">Public Sector AI</div><div className="mt-1 font-display text-base font-bold text-white">PSSDC Lagos State</div><div className="mt-1 text-xs">Awarded official Letter of Recommendation for conversational AI service delivery.</div></div>
           </div>
         </div>
-        <div className="hidden grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center md:hidden">
           {/* Really Big Founder Portrait Photo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
