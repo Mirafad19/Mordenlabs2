@@ -221,7 +221,7 @@ function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden"
+              className="block md:hidden"
             >
               {/* Profile Identity Card with Prominent Big Founder Photo */}
               <div className="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-ink p-6 sm:p-8 lg:p-10 bg-muted/30 flex flex-col justify-between">
