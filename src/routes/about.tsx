@@ -204,15 +204,7 @@ function AboutPage() {
               src="/assets/aistudio/image_9818e303.png"
               alt="Miracle Fadahunsi, founder and lead engineer at Morden Labs"
             >
-              <div className="flex h-full w-full flex-col justify-between bg-[#0b0b0d] p-8 text-white">
-                <div className="font-mono text-xs uppercase tracking-[0.25em] text-accent-brand">Leadership & Engineering</div>
-                <div>
-                  <div className="text-4xl font-black tracking-tight">Every system built with conviction.</div>
-                  <div className="mt-3 text-2xl font-bold text-accent-brand">Led by Miracle Fadahunsi.</div>
-                  <p className="mt-5 max-w-xl text-sm leading-relaxed text-neutral-300">Direct hands-on engineering, architecture, and technical taste across every client and internal project.</p>
-                </div>
-                <div className="flex items-center gap-4 border-t border-white/10 pt-4 font-mono text-[10px] uppercase tracking-wider text-neutral-400"><span className="text-emerald-400">● online</span><span>systems / web / ai / cloud</span></div>
-              </div>
+              <div className="grid h-full w-full grid-cols-2 bg-[#0b0b0d] text-white"><img src="/assets/aistudio/image_9818e303.png" alt="Miracle Fadahunsi, founder and lead engineer at Morden Labs" className="h-full w-full object-cover object-[50%_35%]" /><div className="flex flex-col justify-center p-10"><div className="font-mono text-xs uppercase tracking-[0.25em] text-accent-brand">Leadership & Engineering</div><div className="mt-8 text-4xl font-black tracking-tight">Every system built with conviction.</div><div className="mt-3 text-3xl font-bold text-accent-brand">Led by Miracle Fadahunsi.</div><p className="mt-5 text-base leading-relaxed text-neutral-300">Founder & Lead Engineer, Morden Labs. Direct hands-on engineering, architecture, and technical taste across every client and internal project.</p><div className="mt-8 flex flex-col items-start gap-3"><Link to="/contact" className="bg-accent-brand px-5 py-3 font-bold">Work with Morden Labs</Link><a href={LEADERSHIP.socials.linkedin} target="_blank" rel="noopener noreferrer" className="border border-white/20 px-5 py-3 font-bold">Connect on LinkedIn</a></div></div></div>
             </LaptopScroll>
 
             {/* Leadership Card */}
