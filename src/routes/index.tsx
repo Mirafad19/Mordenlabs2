@@ -11,6 +11,7 @@ import { CapabilitiesScroll } from "@/components/CapabilitiesScroll";
 import RotatingEarth from "@/components/RotatingEarth";
 import { motion } from "motion/react";
 import { LaptopScroll } from "@/components/LaptopScroll";
+import { FaLinkedinIn } from "react-icons/fa";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -265,7 +266,7 @@ function FounderSpotlight() {
         >
           <div className="grid h-full w-full grid-cols-2 bg-[#0c0d10] text-white">
             <div className="h-full w-full overflow-hidden"><img src="/assets/aistudio/image_9818e303.png" alt="Miracle Fadahunsi, founder and lead engineer at Morden Labs" className="h-full w-full scale-[1.3] object-cover object-[50%_32%]" /></div>
-            <div className="flex h-full flex-col justify-center p-14"><div className="text-[52px] font-black leading-[1.02]">Every system built with conviction.</div><div className="mt-3 text-[42px] font-black text-accent-brand">Led by Miracle Fadahunsi.</div><div className="mt-7 text-[22px] text-neutral-300">Founder & Lead Engineer, Morden Labs</div><div className="mt-10 flex flex-col items-start gap-3"><Link to="/about" className="whitespace-nowrap bg-accent-brand px-6 py-4 text-[20px] font-bold">Meet the Founder <ArrowUpRight className="ml-2 inline h-5 w-5" /></Link><a href="https://www.linkedin.com/in/miracle-fadahunsi-897149295/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap border border-white/20 px-6 py-4 text-[20px] font-bold">Connect on LinkedIn</a></div></div>
+            <div className="flex h-full flex-col justify-center p-14"><div className="text-[52px] font-black leading-[1.02]">Every system built with conviction.</div><div className="mt-3 text-[42px] font-black text-accent-brand">Led by Miracle Fadahunsi.</div><div className="mt-7 text-[22px] text-neutral-300">Founder & Lead Engineer, Morden Labs</div><div className="mt-10 flex flex-col items-start gap-3"><Link to="/about" className="whitespace-nowrap bg-accent-brand px-6 py-4 text-[20px] font-bold">Meet the Founder <ArrowUpRight className="ml-2 inline h-5 w-5" /></Link><a href="https://www.linkedin.com/in/miracle-fadahunsi-897149295/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center whitespace-nowrap bg-[#0A66C2] px-6 py-4 text-[20px] font-bold text-white transition-colors hover:bg-[#004182]"><FaLinkedinIn className="mr-3 h-5 w-5" />Connect on LinkedIn</a></div></div>
           </div>
         </LaptopScroll>
         <div className="mx-auto mt-10 max-w-5xl text-center text-lg leading-relaxed text-muted-foreground">
@@ -367,7 +368,7 @@ function FounderSpotlight() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 brutal-border bg-card px-5 py-3.5 font-mono text-xs font-bold text-foreground transition-all hover:bg-muted hover:-translate-x-[2px] hover:-translate-y-[2px]"
               >
-                Connect on LinkedIn
+                <FaLinkedinIn className="h-4 w-4" /> Connect on LinkedIn
               </a>
             </div>
           </motion.div>
