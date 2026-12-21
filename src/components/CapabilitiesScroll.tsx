@@ -144,7 +144,7 @@ function CapabilityVisualFrame({ cap }: { cap: CapabilityItem }) {
     return <div className="relative w-full"><N8nWorkflowBlock /><button onClick={() => setAiView("orb")} className="absolute right-3 top-3 z-20 font-mono text-[10px] uppercase tracking-wider text-neutral-400 hover:text-white">← orb</button></div>;
   }
   if (cap.id === "ai-solutions-automation") {
-    return <div className="relative flex min-h-[330px] w-full flex-col items-center justify-center"><div className="relative h-56 w-56 rounded-full bg-[radial-gradient(circle_at_35%_30%,#f0d8ff_0,#9b5de5_22%,#35106f_55%,#05000d_74%)] shadow-[0_0_90px_rgba(154,88,235,.5)] animate-[pulse_4s_ease-in-out_infinite]"><div className="absolute inset-[-16px] rounded-full border border-violet-300/30" /><div className="absolute inset-[-34px] rounded-full border border-violet-400/10 rotate-45" /></div><button onClick={() => setAiView("workflow")} className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.2em] text-violet-200 transition-colors hover:text-white">next view <span>→</span></button></div>;
+    return <div className="relative flex min-h-[330px] w-full flex-col items-center justify-center"><div className="relative h-56 w-56 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffd7bd_0,#ff7a3d_20%,#c84316_48%,#170604_78%)] shadow-[0_0_100px_rgba(255,92,35,.5)] animate-[pulse_4s_ease-in-out_infinite]" /><button onClick={() => setAiView("workflow")} className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.2em] text-orange-200 transition-colors hover:text-white">next view <span>→</span></button></div>;
   }
   const bars = [42, 68, 54, 82, 61, 91, 73];
   const scene = cap.id === "web-dev" ? "browser" : cap.id === "mobile-apps" ? "mobile" : cap.id === "seo-speed" ? "speed" : "cms";
@@ -153,7 +153,7 @@ function CapabilityVisualFrame({ cap }: { cap: CapabilityItem }) {
       <div className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:34px_34px]" />
       <div className="absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full border border-accent-brand/30 shadow-[0_0_90px_rgba(224,86,31,.15)]" />
       <div className="absolute -right-8 top-8 -z-10 h-40 w-40 rounded-full border border-white/10" />
-      <div className="flex items-start justify-between border-b border-white/10 pb-5">
+      <div className="flex items-start justify-between pb-5">
         <div><p className="font-mono text-[10px] uppercase tracking-[.28em] text-accent-brand">Live system / {cap.number}</p><p className="mt-2 max-w-[16rem] text-xl font-semibold tracking-tight text-white">{cap.title}</p></div>
         <span className="mt-1 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
       </div>
@@ -343,7 +343,7 @@ export function CapabilitiesScroll() {
               </div>
 
               {/* Integrated Footer Bar */}
-              <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between gap-4 z-10 shrink-0 mt-2">
+              <div className="pt-6 flex items-center justify-between gap-4 z-10 shrink-0 mt-2">
                 <div className="text-left min-w-0">
                   <span className="text-[10px] font-mono font-bold text-accent-brand uppercase tracking-widest block truncate mb-0.5">
                     MORDEN LABS CAPABILITY
