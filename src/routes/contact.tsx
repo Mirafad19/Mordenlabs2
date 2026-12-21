@@ -104,6 +104,10 @@ function ContactRow({
 function ContactForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [selectedService] = useState(() => {
+    if (typeof window === "undefined") return "";
+    return new URLSearchParams(window.location.search).get("service") || "";
+  });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -184,7 +188,7 @@ function ContactForm() {
         <Field name="email" type="email" placeholder="Your email *" required />
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <Select name="service" defaultValue="">
+        <Select name="service" defaultValue={selectedService}>
           <option value="" disabled>
             Service you need
           </option>
