@@ -10,6 +10,7 @@ import { ProcessSection } from "@/components/ProcessSection";
 import { CapabilitiesScroll } from "@/components/CapabilitiesScroll";
 import RotatingEarth from "@/components/RotatingEarth";
 import { motion } from "motion/react";
+import { LaptopScroll } from "@/components/LaptopScroll";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -249,7 +250,7 @@ function Highlights() {
 
 function FounderSpotlight() {
   return (
-    <section className="border-b-2 border-ink bg-[#0c0d10] py-20 lg:py-28 relative overflow-hidden">
+    <section className="border-b-2 border-ink bg-[#0c0d10] py-20 lg:py-28 relative">
       {/* Background elegant grid pattern */}
       <div
         className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -259,7 +260,23 @@ function FounderSpotlight() {
         }}
       />
       <div className="mx-auto max-w-7xl px-5 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <LaptopScroll
+          titleComponent={<span className="font-mono text-xs uppercase tracking-[.25em] text-accent-brand">Leadership & Engineering</span>}
+        >
+          <div className="flex h-full w-full flex-col justify-between bg-[#0c0d10] p-16 text-white">
+            <div>
+              <div className="text-6xl font-black leading-[1.05]">Every system built with conviction.</div>
+              <div className="mt-4 text-5xl font-black text-accent-brand">Led by Miracle Fadahunsi.</div>
+              <p className="mt-8 max-w-4xl text-xl leading-relaxed text-neutral-300">At Morden Labs, you work directly with senior engineering leadership. Every core system design, high-performance data model, and user interaction is personally spearheaded by Miracle Fadahunsi — delivering production velocity with zero compromise on taste.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-6">
+              <div className="border border-white/15 p-5"><div className="font-mono text-sm uppercase text-accent-brand">Founder's Innovation</div><div className="mt-2 text-2xl font-bold">Creator of Dumpit</div><p className="mt-2 text-sm text-neutral-400">Browser-based gesture-controlled file transfer engine powered by WebRTC & MediaPipe.</p></div>
+              <div className="border border-white/15 p-5"><div className="font-mono text-sm uppercase text-emerald-400">Public Sector AI</div><div className="mt-2 text-2xl font-bold">PSSDC Lagos State</div><p className="mt-2 text-sm text-neutral-400">Awarded official Letter of Recommendation for conversational AI service delivery.</p></div>
+            </div>
+            <div className="flex gap-4 pt-6"><Link to="/about" className="bg-accent-brand px-6 py-4 font-bold">Meet the Founder <ArrowUpRight className="ml-2 inline h-4 w-4" /></Link><a href="https://www.linkedin.com/in/miracle-fadahunsi-897149295/" target="_blank" rel="noopener noreferrer" className="border border-white/20 px-6 py-4 font-bold">Connect on LinkedIn</a></div>
+          </div>
+        </LaptopScroll>
+        <div className="hidden grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Really Big Founder Portrait Photo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
