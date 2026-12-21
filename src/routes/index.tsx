@@ -263,23 +263,18 @@ function FounderSpotlight() {
         <LaptopScroll
           titleComponent={<span className="font-mono text-xs uppercase tracking-[.25em] text-accent-brand">Leadership & Engineering</span>}
         >
-          <div className="grid h-full w-full grid-cols-[290px_1fr] gap-10 bg-[#0c0d10] p-14 text-white">
-            <div className="flex flex-col justify-between"><img src="/assets/aistudio/image_9818e303.png" alt="Miracle Fadahunsi, founder and lead engineer at Morden Labs" className="h-[430px] w-full rounded-xl object-cover object-[50%_35%]" /><div className="mt-4 font-mono text-xs uppercase tracking-wider text-neutral-400">Founder & Lead Engineer<br />Morden Labs Studio<br />Lagos, Nigeria & UK</div></div>
-            <div className="flex h-full flex-col justify-between">
-            <div>
-              <div className="text-6xl font-black leading-[1.05]">Every system built with conviction.</div>
-              <div className="mt-3 text-5xl font-black text-accent-brand">Led by Miracle Fadahunsi.</div>
-              <p className="mt-6 max-w-5xl text-xl leading-relaxed text-neutral-300">At Morden Labs, you work directly with senior engineering leadership. Every core system design, high-performance data model, and user interaction is personally spearheaded by Miracle Fadahunsi — delivering production velocity with zero compromise on taste.</p>
-              <p className="mt-4 text-base text-neutral-400">Founder, software engineer, and technical lead building reliable digital products for founders, companies, and public-sector teams.</p>
-            </div>
-            <div className="grid grid-cols-2 gap-6">
-              <div className="border border-white/15 p-5"><div className="font-mono text-sm uppercase text-accent-brand">Founder's Innovation</div><div className="mt-2 text-2xl font-bold">Creator of Dumpit</div><p className="mt-2 text-sm text-neutral-400">Browser-based gesture-controlled file transfer engine powered by WebRTC & MediaPipe.</p></div>
-              <div className="border border-white/15 p-5"><div className="font-mono text-sm uppercase text-emerald-400">Public Sector AI</div><div className="mt-2 text-2xl font-bold">PSSDC Lagos State</div><p className="mt-2 text-sm text-neutral-400">Awarded official Letter of Recommendation for conversational AI service delivery.</p></div>
-            </div>
-            <div className="flex items-center justify-between gap-4 border-t border-white/10 pt-6"><div className="font-mono text-xs uppercase tracking-wider text-neutral-400">Web · Mobile · AI · Cybersecurity · Cloud · DevOps</div><div className="flex gap-4"><Link to="/about" className="bg-accent-brand px-6 py-4 font-bold">Meet the Founder <ArrowUpRight className="ml-2 inline h-4 w-4" /></Link><a href="https://www.linkedin.com/in/miracle-fadahunsi-897149295/" target="_blank" rel="noopener noreferrer" className="border border-white/20 px-6 py-4 font-bold">Connect on LinkedIn</a></div></div>
-            </div>
+          <div className="grid h-full w-full grid-cols-2 bg-[#0c0d10] text-white">
+            <img src="/assets/aistudio/image_9818e303.png" alt="Miracle Fadahunsi, founder and lead engineer at Morden Labs" className="h-full w-full object-cover object-[50%_35%]" />
+            <div className="flex h-full flex-col justify-center p-14"><div className="text-[52px] font-black leading-[1.02]">Every system built with conviction.</div><div className="mt-3 text-[42px] font-black text-accent-brand">Led by Miracle Fadahunsi.</div><div className="mt-7 text-[22px] text-neutral-300">Founder & Lead Engineer, Morden Labs</div><div className="mt-10 flex gap-5"><Link to="/about" className="whitespace-nowrap bg-accent-brand px-6 py-4 text-[20px] font-bold">Meet the Founder <ArrowUpRight className="ml-2 inline h-5 w-5" /></Link><a href="https://www.linkedin.com/in/miracle-fadahunsi-897149295/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap border border-white/20 px-6 py-4 text-[20px] font-bold">Connect on LinkedIn</a></div></div>
           </div>
         </LaptopScroll>
+        <div className="mx-auto mt-10 max-w-5xl text-center text-lg leading-relaxed text-muted-foreground">
+          At Morden Labs, you work directly with senior engineering leadership. Every core system design, high-performance data model, and user interaction is personally spearheaded by Miracle Fadahunsi — delivering production velocity with zero compromise on taste.
+          <div className="mt-8 grid gap-4 text-left sm:grid-cols-2">
+            <div className="border border-ink bg-card/80 p-5"><div className="font-mono text-xs font-bold uppercase text-accent-brand">Founder's Innovation</div><div className="mt-1 font-display text-base font-bold text-white">Creator of Dumpit</div><div className="mt-1 text-xs">Browser-based gesture-controlled file transfer engine powered by WebRTC & MediaPipe.</div></div>
+            <div className="border border-ink bg-card/80 p-5"><div className="font-mono text-xs font-bold uppercase text-emerald-400">Public Sector AI</div><div className="mt-1 font-display text-base font-bold text-white">PSSDC Lagos State</div><div className="mt-1 text-xs">Awarded official Letter of Recommendation for conversational AI service delivery.</div></div>
+          </div>
+        </div>
         <div className="hidden grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Really Big Founder Portrait Photo */}
           <motion.div
