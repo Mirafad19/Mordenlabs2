@@ -9,6 +9,7 @@ const NAV = [
   { label: "Home", to: "/" as const },
   { label: "Work", to: "/work" as const },
   { label: "Services", to: "/services" as const },
+  { label: "Academy", to: "/academy" as const },
   { label: "About", to: "/about" as const },
   { label: "Contact", to: "/contact" as const },
 ];
