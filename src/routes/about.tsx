@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { STATS, LEADERSHIP } from "@/lib/site-data";
 import { motion } from "motion/react";
 import { LaptopScroll } from "@/components/LaptopScroll";
+import { FaLinkedinIn } from "react-icons/fa";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -200,7 +201,7 @@ function AboutPage() {
             </motion.div>
 
             <LaptopScroll
-              titleComponent={<h3 className="font-display text-2xl font-bold text-white">Morden Labs / Leadership System</h3>}
+              titleComponent={<h3 className="translate-y-16 font-display text-2xl font-bold text-white">Morden Labs / Leadership System</h3>}
               src="/assets/aistudio/image_9818e303.png"
               alt="Miracle Fadahunsi, founder and lead engineer at Morden Labs"
             >
