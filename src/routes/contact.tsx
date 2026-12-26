@@ -192,14 +192,14 @@ function ContactForm() {
           <option value="" disabled>
             Service you need
           </option>
-          <option>Web Development</option>
-          <option>Mobile App</option>
-          <option>AI Automation</option>
-          <option>AI Solution</option>
-          <option>SEO & Speed</option>
-          <option>CMS Integration</option>
-          <option>Cybersecurity & Testing</option>
-          <option>Cloud Architecture & DevOps</option>
+          <option value="web-dev">Web Development</option>
+          <option value="mobile-apps">Mobile App</option>
+          <option value="ai-solutions-automation">AI Automation</option>
+          <option value="ai-solutions-automation">AI Solution</option>
+          <option value="seo-speed">SEO & Speed</option>
+          <option value="cms-integration">CMS Integration</option>
+          <option value="cybersecurity">Cybersecurity & Testing</option>
+          <option value="cloud-devops">Cloud Architecture & DevOps</option>
         </Select>
         <Field name="project" placeholder="Project or company name" />
       </div>
